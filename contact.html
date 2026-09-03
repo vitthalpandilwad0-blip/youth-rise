@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Youth Rise</title>
+    <meta name="description" content="Get in touch with Youth Rise. Register for programs, ask questions, or partner with us.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Youth Rise</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="opportunities.html">Opportunities</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="login.html" class="nav-login-btn">Log In</a></li>
+                </ul>
+            </nav>
+            <a href="#partnerForm" class="btn btn-primary">Partner With Us</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container reveal">
+            <h1>Get In Touch</h1>
+            <p class="subtitle">Have questions? Want to join a program? We'd love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section py-5">
+        <div class="container reveal">
+            <div class="row">
+                <!-- Left Column: Info Cards -->
+                <div class="col-md-5 mb-4">
+                    <div class="card p-4 mb-4">
+                        <h3 class="mb-3">Contact Information</h3>
+                        <ul class="contact-info list-unstyled">
+                            <li class="mb-2">📍 <strong>Address:</strong> Youth Rise Hub, Andheri West, Mumbai 400058, India</li>
+                            <li class="mb-2">📧 <strong>Email:</strong> hello@youthrise.org</li>
+                            <li class="mb-2">📞 <strong>Phone:</strong> +91 98765 43210</li>
+                            <li class="mb-2">🕐 <strong>Hours:</strong> Mon–Sat, 9:00 AM – 6:00 PM IST</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h3 class="mb-3">Connect With Us</h3>
+                        <div class="social-links fs-4">
+                            <a href="#" class="me-2 text-decoration-none" aria-label="Facebook">📘</a>
+                            <a href="#" class="me-2 text-decoration-none" aria-label="Instagram">📸</a>
+                            <a href="#" class="me-2 text-decoration-none" aria-label="Twitter">🐦</a>
+                            <a href="#" class="me-2 text-decoration-none" aria-label="LinkedIn">💼</a>
+                            <a href="#" class="me-2 text-decoration-none" aria-label="YouTube">▶️</a>
+                        </div>
+                    </div>
+
+                    <div class="card p-4">
+                        <h3 class="mb-3">Quick Links</h3>
+                        <ul class="quick-links list-unstyled">
+                            <li class="mb-2"><a href="programs.html">Apply for Programs →</a></li>
+                            <li class="mb-2"><a href="about.html">Become a Mentor →</a></li>
+                            <li class="mb-2"><a href="#partnerForm">Partner with Us →</a></li>
+                            <li class="mb-2"><a href="programs.html#faq">FAQs →</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form -->
+                <div class="col-md-7">
+                    <div class="card p-5 form-card">
+                        <h2 class="mb-4">Send us a message</h2>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="fullName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select class="form-select" id="subject">
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Program Registration">Program Registration</option>
+                                    <option value="Mentorship">Mentorship</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Volunteering">Volunteering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label">Message <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Submit Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section bg-light py-5 text-center">
+        <div class="container reveal">
+            <div class="map-placeholder p-5 rounded" style="background: linear-gradient(135deg, #2c3e50, #3498db); color: white; min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <h2>📍 Youth Rise Hub — Andheri West, Mumbai</h2>
+                <p class="mt-3 lead">15 mins from Andheri Railway Station | 5 mins from D.N. Nagar Metro</p>
+                <button class="btn btn-light mt-3">Get Directions on Maps</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Section -->
+    <section id="partnerForm" class="partnership-section py-5">
+        <div class="container reveal">
+            <div class="text-center mb-5">
+                <h2>Partner With Youth Rise</h2>
+                <p class="lead">Join 200+ organizations making a difference</p>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 p-4 text-center partner-card">
+                        <div class="fs-1 mb-3">🏢</div>
+                        <h4>Corporate Partner</h4>
+                        <p class="text-muted small">CSR programs, employee volunteering, hiring pipeline</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 p-4 text-center partner-card">
+                        <div class="fs-1 mb-3">🎓</div>
+                        <h4>Academic Partner</h4>
+                        <p class="text-muted small">Curriculum collaboration, student referrals, research</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 p-4 text-center partner-card">
+                        <div class="fs-1 mb-3">🏛️</div>
+                        <h4>Government Partner</h4>
+                        <p class="text-muted small">Policy support, funding, program expansion</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 p-4 text-center partner-card">
+                        <div class="fs-1 mb-3">🤝</div>
+                        <h4>NGO Partner</h4>
+                        <p class="text-muted small">Joint programs, resource sharing, community reach</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="fs-5">Interested? Email us at <a href="mailto:partners@youthrise.org" class="text-primary fw-bold">partners@youthrise.org</a> or call <strong class="text-primary">+91 98765 43210</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section text-white py-5" style="background: linear-gradient(to right, #1a2a6c, #b21f1f, #fdbb2d);">
+        <div class="container text-center reveal">
+            <h2 class="mb-4">Stay Updated with Youth Rise</h2>
+            <form class="d-flex justify-content-center mb-3 newsletter-form mx-auto" style="max-width: 500px;">
+                <input type="email" class="form-control me-2" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-light fw-bold px-4">Subscribe</button>
+            </form>
+            <p class="mb-0 text-white-50">Join 5,000+ subscribers. No spam, just impact.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container reveal">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3 class="mb-3 text-white">Youth Rise</h3>
+                    <p class="text-white-50">Empowering the next generation through education, skills, and opportunities to build a better future for all.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="mb-3 text-white">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About</a></li>
+                        <li><a href="programs.html" class="text-white-50 text-decoration-none">Programs</a></li>
+                        <li><a href="impact.html" class="text-white-50 text-decoration-none">Impact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="mb-3 text-white">Contact</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li>hello@youthrise.org</li>
+                        <li>+91 98765 43210</li>
+                        <li>Mumbai, India</li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="mb-3 text-white">Follow Us</h5>
+                    <div class="social-links fs-5">
+                        <a href="#" class="me-2 text-white-50 text-decoration-none">📘</a>
+                        <a href="#" class="me-2 text-white-50 text-decoration-none">📸</a>
+                        <a href="#" class="me-2 text-white-50 text-decoration-none">🐦</a>
+                        <a href="#" class="me-2 text-white-50 text-decoration-none">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 pt-4 border-top border-secondary text-white-50">
+                <p>&copy; 2026 Youth Rise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

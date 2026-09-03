@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs — Youth Rise</title>
+    <meta name="description" content="Explore Youth Rise programs: Digital Skills Academy, Mentor Connect, Entrepreneurship Incubator, Community Fellowship, and Innovation Challenges.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            background: #fff;
+        }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem 1.5rem;
+            background: #f8fafc;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #475569;
+        }
+        .faq-item.open .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px; /* arbitrary large value for smooth transition */
+            border-top: 1px solid #e2e8f0;
+        }
+        .faq-question::after {
+            content: '➕';
+            font-size: 0.9rem;
+        }
+        .faq-item.open .faq-question::after {
+            content: '➖';
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .program-meta {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .program-meta span {
+            font-weight: 600;
+            color: #334155;
+        }
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+        .features-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .features-list li::before {
+            content: '✅';
+        }
+        .cta-section {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: #2563eb;
+            color: white;
+        }
+        .btn-outline-white {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        .btn-outline-white:hover {
+            background: white;
+            color: #2563eb;
+        }
+        .page-header {
+            padding: 6rem 1rem 4rem;
+            text-align: center;
+            background: #1e293b;
+            color: white;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .bg-light {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🌟 Youth Rise</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programs.html" class="active">Programs</a></li>
+                <li><a href="opportunities.html">Opportunities</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="nav-login-btn">Log In</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container reveal">
+            <h1>Our Programs</h1>
+            <p class="subtitle" style="font-size: 1.2rem; max-width: 600px; margin: 0 auto; color: #cbd5e1;">Comprehensive programs designed to build skills, create opportunities, and empower youth for a better future.</p>
+        </div>
+    </header>
+
+    <!-- Digital Skills Academy -->
+    <section class="section bg-light">
+        <div class="container reveal">
+            <div class="grid-2">
+                <div>
+                    <h2>Digital Skills Academy</h2>
+                    <p>Master the tools and technologies driving the modern economy. Our intensive academy prepares you for high-growth tech careers.</p>
+                    <div class="program-meta">
+                        <span>⏱️ Duration: 12 Weeks</span>
+                        <span>📍 Format: Hybrid (Online + Offline)</span>
+                        <span>👥 Cohort Size: 50</span>
+                    </div>
+                    <h3>Tracks</h3>
+                    <p>Web Development • Data Analytics • UI/UX Design • Digital Marketing</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block;">Apply Now</a>
+                </div>
+                <div>
+                    <h3>What You'll Learn</h3>
+                    <ul class="features-list">
+                        <li>Modern frontend frameworks (React, Vue)</li>
+                        <li>Backend API integration and databases</li>
+                        <li>Data visualization and storytelling</li>
+                        <li>User research and wireframing techniques</li>
+                        <li>SEO, SEM, and performance marketing</li>
+                        <li>Agile methodologies and project management</li>
+                        <li>Interview preparation and resume building</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentor Connect -->
+    <section class="section">
+        <div class="container reveal">
+            <div class="grid-2">
+                <div>
+                    <h3>How it Works</h3>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>1. Apply</strong> - Share your goals and interests.</p>
+                        <p><strong>2. Match</strong> - AI matches you with the ideal mentor.</p>
+                        <p><strong>3. Meet</strong> - Monthly 1-on-1 sessions.</p>
+                        <p><strong>4. Grow</strong> - Achieve your personal and professional milestones.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2>Mentor Connect</h2>
+                    <p>Bridge the gap between potential and success by pairing with industry leaders who have walked the path before you.</p>
+                    <div class="program-meta">
+                        <span>⏱️ Duration: 6 Months</span>
+                        <span>💻 Format: 1-on-1 Virtual</span>
+                        <span>🤖 Matching: AI-Powered</span>
+                    </div>
+                    <h3>Benefits</h3>
+                    <ul class="features-list">
+                        <li>Personalized career guidance</li>
+                        <li>Industry insights and networking</li>
+                        <li>Skill gap identification</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block;">Find Your Mentor</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrepreneurship Incubator -->
+    <section class="section bg-light">
+        <div class="container reveal">
+            <div class="grid-2">
+                <div>
+                    <h2>Youth Entrepreneurship Incubator</h2>
+                    <p>Turn your innovative ideas into viable businesses. We provide the resources, guidance, and funding to launch your startup.</p>
+                    <div class="program-meta">
+                        <span>⏱️ Duration: 6 Months</span>
+                        <span>💰 Funding: ₹50,000–₹2,00,000</span>
+                        <span>🚀 Batch Size: 20 startups</span>
+                    </div>
+                    <h3>Program Phases</h3>
+                    <p>Ideation ➔ Validation ➔ Build ➔ Launch ➔ Scale</p>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block;">Apply with Your Idea</a>
+                </div>
+                <div>
+                    <h3>What's Included</h3>
+                    <ul class="features-list">
+                        <li>Expert Mentorship</li>
+                        <li>Seed Funding & Grants</li>
+                        <li>Free Co-working Space</li>
+                        <li>Legal & Compliance Support</li>
+                        <li>Exclusive Demo Day for Investors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Impact Fellowship -->
+    <section class="section">
+        <div class="container reveal">
+            <div class="grid-2">
+                <div>
+                    <h3>Focus Areas</h3>
+                    <ul class="features-list">
+                        <li>Quality Education</li>
+                        <li>Public Health Awareness</li>
+                        <li>Environmental Sustainability</li>
+                        <li>Digital Inclusion</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Community Impact Fellowship</h2>
+                    <p>A hands-on fellowship for young change-makers aiming to solve pressing grassroots problems in their communities.</p>
+                    <div class="program-meta">
+                        <span>⏱️ Duration: 4 Months</span>
+                        <span>💸 Grant: ₹25,000–₹50,000</span>
+                        <span>👥 Fellows: 50 per batch</span>
+                    </div>
+                    <p style="margin-bottom: 1.5rem;">Lead a community project from inception to execution with our support, training, and financial backing.</p>
+                    <a href="#" class="btn btn-primary">Become a Fellow</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Annual Innovation Challenge -->
+    <section class="section bg-light">
+        <div class="container reveal">
+            <div class="grid-2">
+                <div>
+                    <h2>Annual Innovation Challenge</h2>
+                    <p>A high-energy hackathon where teams compete to build tech-driven solutions for global challenges.</p>
+                    <div class="program-meta">
+                        <span>⏱️ Format: 48-hour Hackathon</span>
+                        <span>👥 Teams: 3-5 members</span>
+                        <span>🏆 Prizes: ₹5,00,000+ total</span>
+                    </div>
+                    <a href="#" class="btn btn-primary" style="margin-top: 1.5rem; display: inline-block;">Register Your Team</a>
+                </div>
+                <div>
+                    <h3>Highlights</h3>
+                    <ul class="features-list">
+                        <li><strong>Past Themes:</strong> Climate Tech, EdTech, FinTech for Good</li>
+                        <li><strong>Judging Criteria:</strong> Impact, Innovation, Scalability, Presentation</li>
+                        <li>Mentorship during the 48 hours</li>
+                        <li>Networking with top recruiters and VCs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container reveal faq-section">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">Who can apply?</button>
+                <div class="faq-answer">
+                    <p>Our programs are open to youth aged 15-28 from any educational or professional background.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Are the programs free?</button>
+                <div class="faq-answer">
+                    <p>Most of our core programs are completely free or heavily subsidized through our partner organizations to ensure accessibility.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Do I get a certificate?</button>
+                <div class="faq-answer">
+                    <p>Yes, all successful graduates receive an industry-recognized certificate of completion.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">What is the selection process?</button>
+                <div class="faq-answer">
+                    <p>The standard process includes an online Application, followed by a basic Assessment, and a brief Interview.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Can I join multiple programs?</button>
+                <div class="faq-answer">
+                    <p>Yes, you can participate in multiple programs provided there are no scheduling conflicts.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Is there placement support?</button>
+                <div class="faq-answer">
+                    <p>Absolutely! We have a strong network of employer partners and we provide dedicated placement support for our Digital Skills Academy graduates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section reveal">
+        <div class="container">
+            <h2 style="margin-bottom: 1rem;">Not Sure Which Program is Right for You?</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Take our 2-minute quiz or talk to a counsellor.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn btn-primary" style="background: white; color: #2563eb;">Take the Quiz</a>
+                <a href="#" class="btn btn-outline-white">Talk to Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>🌟 Youth Rise</h3>
+                    <p>Empowering the next generation with skills, mentorship, and opportunities to build a better tomorrow.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="index.html#impact">Impact</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="#">Digital Skills</a></li>
+                        <li><a href="#">Mentor Connect</a></li>
+                        <li><a href="#">Incubator</a></li>
+                        <li><a href="#">Fellowship</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="social-links">
+                        <li><a href="#">📱 Twitter</a></li>
+                        <li><a href="#">💼 LinkedIn</a></li>
+                        <li><a href="#">📸 Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Youth Rise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // FAQ Accordion Script
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('open');
+                });
+                
+                // Toggle current FAQ
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
