@@ -1,275 +1,167 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouthRISE – Education, Skills & Youth Opportunity Hub</title>
-  <meta name="description" content="Discover verified internships, hackathons, scholarships, and career roadmaps matched to your student skills with AI. Eye-friendly dark theme.">
-  
-  <!-- Fonts & Icons -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Upload a document, choose your print settings, and send Zerox a print request.">
+  <title>Zerox — Print, made simple</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b',
-              950: '#0b0f19',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Custom Dark Theme Styles -->
-  <link rel="stylesheet" href="css/youthrise.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/zerox.css">
 </head>
-<body class="bg-[#0b0f19] text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-600 selection:text-white">
-
-  <!-- Top Notification & Equal Opportunity Bar (Eye-friendly Dark Gradient) -->
-  <div class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 border-b border-slate-800 text-slate-300 text-xs py-2 px-4 flex items-center justify-between">
-    <div class="hidden md:flex items-center gap-2">
-      <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">Active</span>
-      <span>National GenAI Hackathon 2026 registration closing tomorrow!</span>
-    </div>
-    <div class="mx-auto md:mx-0 flex items-center gap-4 text-xs">
-      <button onclick="toggleEqualOpportunityMode()" class="flex items-center gap-1.5 hover:text-emerald-300 font-medium transition text-slate-300">
-        <i class="fa-solid fa-hand-holding-heart text-emerald-400"></i>
-        <span>Equal Opportunity Mode: <strong class="underline font-bold" id="topEqualStatus">Click to Toggle</strong></span>
-      </button>
-      <span class="hidden sm:inline text-slate-700">|</span>
-      <button onclick="loadDemoProfile()" class="hidden sm:inline bg-amber-400/90 hover:bg-amber-300 text-slate-950 px-2.5 py-0.5 rounded-lg font-bold transition shadow-sm">
-        <i class="fa-solid fa-bolt"></i> 1-Click Hackathon Demo
-      </button>
-    </div>
-  </div>
-
-  <!-- Primary Header & Navigation (Dark Glassmorphic) -->
-  <header class="sticky top-0 z-40 bg-[#0b0f19]/85 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Brand Logo -->
-      <div class="flex items-center gap-3">
-        <button onclick="switchTab('dashboard')" class="flex items-center gap-2.5 text-left group">
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition">
-            🚀
-          </span>
-          <div>
-            <div class="font-black text-lg text-white leading-tight tracking-tight flex items-center gap-1.5">
-              YouthRISE <span class="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-bold uppercase">AI Hub</span>
-            </div>
-            <div class="text-[10px] text-slate-400 font-medium hidden sm:block">Education, Skills & Opportunity Navigator</div>
-          </div>
-        </button>
-      </div>
-
-      <!-- Main Navigation Tabs (Desktop) -->
-      <nav class="hidden xl:flex items-center gap-1 text-xs font-medium">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-house mr-1"></i> Dashboard
-        </button>
-        <button onclick="switchTab('opportunities')" data-tab="opportunities" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-briefcase mr-1"></i> Opportunities
-        </button>
-        <button onclick="switchTab('skillgap')" data-tab="skillgap" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-code-compare mr-1"></i> Skill Gap
-        </button>
-        <button onclick="switchTab('hackathons')" data-tab="hackathons" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-laptop-code mr-1"></i> Hackathons
-        </button>
-        <button onclick="switchTab('scholarships')" data-tab="scholarships" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-graduation-cap mr-1"></i> Scholarships
-        </button>
-        <button onclick="switchTab('projects')" data-tab="projects" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-folder-open mr-1"></i> Projects
-        </button>
-        <button onclick="switchTab('dreamjob')" data-tab="dreamjob" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-route mr-1"></i> Roadmap
-        </button>
-        <button onclick="switchTab('sprint30')" data-tab="sprint30" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-stopwatch mr-1"></i> 30 Days
-        </button>
-        <button onclick="switchTab('radar')" data-tab="radar" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-satellite-dish mr-1"></i> Radar
-        </button>
-        <button onclick="switchTab('tracker')" data-tab="tracker" class="nav-link-btn px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
-          <i class="fa-solid fa-table-columns mr-1"></i> Tracker
-        </button>
-      </nav>
-
-      <!-- Right Header Controls: Gamification, Profile & Log In / Out -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Gamification XP & Auth slot (dynamically rendered) -->
-        <div id="headerGamification" class="flex items-center gap-2"></div>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button id="mobileNavToggle" onclick="toggleMobileNav()" class="xl:hidden p-2 rounded-xl border border-slate-800 text-slate-300 hover:bg-slate-800">
-          <i class="fa-solid fa-bars text-base"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav Flyout (Dark Styled) -->
-    <div id="mobileNavMenu" class="hidden xl:hidden bg-[#0d1527] border-b border-slate-800 px-4 py-3 space-y-1 text-xs font-semibold">
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="switchTab('dashboard'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-house mr-1 text-indigo-400"></i> Dashboard</button>
-        <button onclick="switchTab('opportunities'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-briefcase mr-1 text-indigo-400"></i> Opportunities</button>
-        <button onclick="switchTab('skillgap'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-code-compare mr-1 text-indigo-400"></i> Skill Gap</button>
-        <button onclick="switchTab('resume'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-file-lines mr-1 text-indigo-400"></i> Resume AI</button>
-        <button onclick="switchTab('hackathons'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-laptop-code mr-1 text-indigo-400"></i> Hackathons</button>
-        <button onclick="switchTab('scholarships'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-graduation-cap mr-1 text-indigo-400"></i> Scholarships</button>
-        <button onclick="switchTab('courses'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-book-open-reader mr-1 text-indigo-400"></i> Courses</button>
-        <button onclick="switchTab('projects'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-folder-open mr-1 text-indigo-400"></i> AI Projects</button>
-        <button onclick="switchTab('dreamjob'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-route mr-1 text-indigo-400"></i> Career Roadmap</button>
-        <button onclick="switchTab('sprint30'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-stopwatch mr-1 text-indigo-400"></i> 30-Day Sprint</button>
-        <button onclick="switchTab('radar'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-satellite-dish mr-1 text-indigo-400"></i> Radar</button>
-        <button onclick="switchTab('heatmap'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-map mr-1 text-indigo-400"></i> Heatmap</button>
-        <button onclick="switchTab('mentors'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-user-tie mr-1 text-indigo-400"></i> Mentors</button>
-        <button onclick="switchTab('community'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-users mr-1 text-indigo-400"></i> Peer Teams</button>
-        <button onclick="switchTab('tracker'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-table-columns mr-1 text-indigo-400"></i> Kanban Tracker</button>
-        <button onclick="switchTab('admin'); toggleMobileNav();" class="p-2 text-left rounded-lg text-slate-200 hover:bg-slate-800"><i class="fa-solid fa-lock mr-1 text-indigo-400"></i> Admin Console</button>
-      </div>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Zerox home"><span class="brand-mark" aria-hidden="true">z</span>zerox<span class="wordmark-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#print-order">Print a document</a>
+    </nav>
+    <div class="header-actions">
+      <span class="account-name" id="accountName"></span>
+      <span class="verified-badge hidden" id="verifiedBadge"><span aria-hidden="true">✓</span> Google + phone verified</span>
+      <a class="button button-outline button-small" id="accountLink" href="login.html">Log in</a>
+      <button class="button button-quiet button-small hidden" id="logoutButton" type="button">Log out</button>
     </div>
   </header>
 
-  <!-- Dynamic Content Container injected by js/app.js -->
-  <main id="mainContentContainer" class="flex-1">
-    <!-- View rendered automatically -->
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> WELCOME TO VSP STORE</p>
+        <h1>Good work<br>deserves a <span>great print.</span></h1>
+        <p class="hero-description">Send us your document and tell us how you’d like it printed. We’ll take it from there.</p>
+        <a class="button button-primary" href="#print-order">Start a print request <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span class="check-icon" aria-hidden="true">✓</span> No checkout. Just tell us what you need.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a printed document">
+        <div class="art-sun"></div>
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front">
+          <div class="paper-label">YOUR DOCUMENT</div>
+          <div class="paper-title">Ideas<br>into action.</div>
+          <div class="paper-rule"></div>
+          <div class="paper-lines"><i></i><i></i><i></i></div>
+          <div class="paper-page">01 / 12</div>
+        </div>
+        <div class="art-sticker"><span>✳</span> READY<br>WHEN YOU ARE</div>
+        <div class="art-caption">THE GOOD STUFF<br>LOOKS BETTER ON PAPER.</div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="how-it-works">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A FEW SIMPLE STEPS</p>
+          <h2>Paperwork, minus the work.</h2>
+        </div>
+        <p>From file to print request in about a minute.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span><span class="step-icon" aria-hidden="true">↥</span>
+          <h3>Choose your file</h3><p>Upload a PDF, Office document, or image from your device.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span><span class="step-icon" aria-hidden="true">☷</span>
+          <h3>Make it yours</h3><p>Pick your paper, color, sides, and how many copies you need.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span><span class="step-icon" aria-hidden="true">↗</span>
+          <h3>Send your request</h3><p>Share your contact details and we’ll follow up about your print job.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="order-section" id="print-order">
+      <div class="order-intro">
+        <p class="eyebrow">LET’S GET IT ON PAPER</p>
+        <h2>Your print request</h2>
+        <p>Tell us the details. We’ll confirm the job with you before anything is printed.</p>
+        <div class="order-promise">
+          <span class="promise-icon" aria-hidden="true">✦</span>
+          <div><strong>No surprises</strong><span>We’ll get in touch to confirm your request and next steps.</span></div>
+        </div>
+        <div class="demo-notice"><strong>Prototype mode</strong><br>Your file stays on this device. This demo saves request details in this browser only; it doesn’t upload documents to a print shop.</div>
+      </div>
+
+      <form class="order-form" id="printOrderForm">
+        <div class="form-section">
+          <div class="form-section-heading"><span class="form-step">1</span><div><h3>Add your document</h3><p>PDF, Word, PowerPoint, or image · up to 25 MB</p></div></div>
+          <label class="upload-zone" id="uploadZone" for="documentFile">
+            <input id="documentFile" name="document" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required>
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span class="upload-copy"><strong>Choose a file <span>or drop it here</span></strong><small>PDF, DOC, DOCX, PPT, PPTX, JPG, PNG</small></span>
+          </label>
+          <div class="file-card hidden" id="fileCard">
+            <span class="file-type" id="fileType">PDF</span>
+            <span class="file-info"><strong id="fileName"></strong><small id="fileSize"></small></span>
+            <button type="button" class="remove-file" id="removeFile" aria-label="Remove selected file">×</button>
+          </div>
+          <p class="form-error hidden" id="fileError" role="alert"></p>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-heading"><span class="form-step">2</span><div><h3>Choose your print settings</h3><p>We’ll confirm details with you before printing.</p></div></div>
+          <div class="settings-grid">
+            <label class="field">Paper size
+              <select name="paperSize"><option>A4</option><option>A3</option><option>Letter</option></select>
+            </label>
+            <label class="field">Print in
+              <select name="color"><option value="Black &amp; white">Black &amp; white</option><option value="Color">Color</option></select>
+            </label>
+            <label class="field">Print sides
+              <select name="sides"><option value="Single-sided">Single-sided</option><option value="Double-sided">Double-sided</option></select>
+            </label>
+            <label class="field">Number of copies
+              <input name="copies" type="number" min="1" max="200" value="1" required>
+            </label>
+            <label class="field field-wide">Pages to print <span class="optional">(optional)</span>
+              <input name="pages" type="text" maxlength="60" placeholder="All pages, or e.g. 1–5, 8">
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-heading"><span class="form-step">3</span><div><h3>How can we reach you?</h3><p>We’ll follow up to confirm your print request.</p></div></div>
+          <div class="settings-grid">
+            <label class="field">Your name
+              <input name="customerName" id="customerName" type="text" autocomplete="name" maxlength="80" placeholder="Alex Morgan" required>
+            </label>
+            <label class="field">Email address
+              <input name="email" id="customerEmail" type="email" autocomplete="email" maxlength="254" placeholder="alex@example.com" required>
+            </label>
+            <label class="field field-wide">Anything else we should know? <span class="optional">(optional)</span>
+              <textarea name="notes" rows="3" maxlength="500" placeholder="Add a note about your request"></textarea>
+            </label>
+          </div>
+          <p class="signed-in-note hidden" id="signedInNote"></p>
+        </div>
+
+        <div class="submit-row">
+          <p>Submitting sends a request for follow-up, not a payment or confirmed order.</p>
+          <button class="button button-primary" type="submit">Send print request <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-error hidden" id="orderError" role="alert"></p>
+        <div class="success-panel hidden" id="orderSuccess" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="requests-section hidden" id="requestsSection">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent requests</h2></div>
+        <span class="local-tag">Saved on this device</span>
+      </div>
+      <div class="request-list" id="requestList"></div>
+    </section>
   </main>
 
-  <!-- Floating "SkillMatch AI" Chatbot Assistant Button & Modal (Dark Themed) -->
-  <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-    
-    <!-- Expanded Chat Window (Hidden by Default) -->
-    <div id="skillmatchChatWindow" class="hidden mb-4 w-80 sm:w-96 bg-[#0f172a] rounded-3xl shadow-2xl border border-slate-800 overflow-hidden flex flex-col glass-panel-dark" style="height: 480px;">
-      
-      <!-- Chat Header -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800 text-white p-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-sm shadow">
-            🤖
-          </div>
-          <div>
-            <div class="text-xs font-bold leading-tight text-white">SkillMatch AI Assistant</div>
-            <div class="text-[10px] text-indigo-300 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online • Student Navigator
-            </div>
-          </div>
-        </div>
-        <button onclick="toggleChatWindow()" class="text-slate-400 hover:text-white text-sm p-1">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <!-- Quick Prompt Pills -->
-      <div class="p-2.5 bg-slate-950/80 border-b border-slate-800/80 overflow-x-auto flex gap-1.5 text-[11px] whitespace-nowrap">
-        <button onclick="sendChatMessage('What internship can I get with Python?')" class="bg-slate-900 hover:bg-indigo-950 border border-slate-800 px-2.5 py-1 rounded-full text-slate-300 transition">
-          🐍 Python Internships?
-        </button>
-        <button onclick="sendChatMessage('What skills am I missing?')" class="bg-slate-900 hover:bg-indigo-950 border border-slate-800 px-2.5 py-1 rounded-full text-slate-300 transition">
-          🔍 Missing Skills?
-        </button>
-        <button onclick="sendChatMessage('Which hackathon should I participate in?')" class="bg-slate-900 hover:bg-indigo-950 border border-slate-800 px-2.5 py-1 rounded-full text-slate-300 transition">
-          💻 Next Hackathon?
-        </button>
-        <button onclick="sendChatMessage('Give me a project for my portfolio.')" class="bg-slate-900 hover:bg-indigo-950 border border-slate-800 px-2.5 py-1 rounded-full text-slate-300 transition">
-          📂 Project Idea?
-        </button>
-      </div>
-
-      <!-- Chat Messages Body -->
-      <div id="chatMessagesBody" class="flex-1 p-4 space-y-3 overflow-y-auto bg-slate-950/40"></div>
-
-      <!-- Chat Input Form -->
-      <form onsubmit="event.preventDefault(); sendChatMessage();" class="p-3 bg-[#0b0f19] border-t border-slate-800 flex items-center gap-2">
-        <input type="text" id="chatInput" placeholder="Ask SkillMatch AI anything..."
-          class="flex-1 text-xs px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white w-9 h-9 rounded-xl flex items-center justify-center text-xs transition shadow">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-      </form>
-    </div>
-
-    <!-- Floating Chat Trigger Button -->
-    <button onclick="toggleChatWindow()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 text-xs font-bold transition transform hover:scale-105 border border-indigo-400/40">
-      <span class="text-base">💬</span>
-      <span class="hidden sm:inline">Ask SkillMatch AI</span>
-    </button>
-  </div>
-
-  <!-- Footer (Deep Eye-Friendly Dark Theme) -->
-  <footer class="bg-[#080c14] text-slate-400 text-xs py-10 border-t border-slate-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-      <div>
-        <div class="flex items-center gap-2 text-white font-black text-base mb-2">
-          🚀 YouthRISE Hub
-        </div>
-        <p class="text-slate-400 text-xs leading-relaxed">
-          The personal opportunity navigator for students. Discover internships, hackathons, scholarships, and close skill gaps with guided AI roadmaps. Designed in eye-friendly dark mode.
-        </p>
-      </div>
-      <div>
-        <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[10px]">Core Engines</h4>
-        <ul class="space-y-1.5">
-          <li><a href="#" onclick="switchTab('skillgap')" class="hover:text-indigo-400">AI Skill Gap Analyzer</a></li>
-          <li><a href="#" onclick="switchTab('resume')" class="hover:text-indigo-400">ATS Resume Evaluator</a></li>
-          <li><a href="#" onclick="switchTab('dreamjob')" class="hover:text-indigo-400">Roadmap to Dream Job</a></li>
-          <li><a href="#" onclick="switchTab('projects')" class="hover:text-indigo-400">AI Portfolio Builder</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[10px]">Opportunities</h4>
-        <ul class="space-y-1.5">
-          <li><a href="#" onclick="switchTab('opportunities')" class="hover:text-indigo-400">Verified Internships</a></li>
-          <li><a href="#" onclick="switchTab('hackathons')" class="hover:text-indigo-400">National Hackathons</a></li>
-          <li><a href="#" onclick="switchTab('scholarships')" class="hover:text-indigo-400">STEM Scholarships</a></li>
-          <li><a href="#" onclick="switchTab('mentors')" class="hover:text-indigo-400">Find a Mentor</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-slate-200 font-bold mb-3 uppercase tracking-wider text-[10px]">Platform & Auth</h4>
-        <ul class="space-y-1.5">
-          <li><a href="#" onclick="loadDemoProfile()" class="hover:text-amber-400 font-semibold text-amber-300">1-Click Hackathon Demo Login</a></li>
-          <li><a href="#" onclick="switchTab('login')" class="hover:text-indigo-400">Student Sign In</a></li>
-          <li><a href="#" onclick="switchTab('register')" class="hover:text-indigo-400">New Registration</a></li>
-          <li><a href="#" onclick="logoutUser()" class="hover:text-rose-400">Log Out</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
-      <p>© 2026 YouthRISE – Education, Skills & Youth Opportunity Hub. Dedicated to Equal Access & Youth Empowerment.</p>
-      <div class="flex items-center gap-4 mt-2 sm:mt-0">
-        <span class="flex items-center gap-1 text-slate-400"><i class="fa-solid fa-shield-halved text-emerald-400"></i> Trust Verified Platform</span>
-        <span class="flex items-center gap-1 text-slate-400"><i class="fa-solid fa-moon text-indigo-400"></i> Dark Theme Active</span>
-      </div>
-    </div>
+  <footer class="site-footer">
+    <a class="wordmark" href="index.html"><span class="brand-mark" aria-hidden="true">z</span>zerox<span class="wordmark-dot">.</span></a>
+    <span>Good work deserves a great print.</span>
+    <span>© <span id="currentYear"></span> Zerox</span>
   </footer>
-
-  <script>
-    function toggleMobileNav() {
-      const menu = document.getElementById('mobileNavMenu');
-      if (menu) menu.classList.toggle('hidden');
-    }
-  </script>
-  <!-- Load Seed Data & Application Scripts -->
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/zerox.js"></script>
 </body>
 </html>

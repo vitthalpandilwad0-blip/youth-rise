@@ -1,757 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login — Youth Rise</title>
-  <meta name="description" content="Log in or create your Youth Rise account to access programs, mentorship, and opportunities.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .login-page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--gradient-hero);
-      position: relative;
-      overflow: hidden;
-      padding: 40px 24px;
-    }
-
-    .login-bg-shapes .shape {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.06;
-    }
-    .login-bg-shapes .shape-1 { width: 500px; height: 500px; background: var(--primary); top: -150px; right: -100px; }
-    .login-bg-shapes .shape-2 { width: 350px; height: 350px; background: var(--secondary); bottom: -80px; left: -80px; }
-    .login-bg-shapes .shape-3 { width: 200px; height: 200px; background: var(--accent); top: 40%; left: 10%; }
-
-    .login-container {
-      width: 100%;
-      max-width: 960px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--white);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Left panel — branding */
-    .login-brand {
-      background: var(--gradient-primary);
-      padding: 48px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      color: var(--white);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .login-brand::before {
-      content: '';
-      position: absolute;
-      width: 300px; height: 300px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      top: -80px; right: -80px;
-    }
-    .login-brand::after {
-      content: '';
-      position: absolute;
-      width: 200px; height: 200px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.05);
-      bottom: -60px; left: -40px;
-    }
-
-    .login-brand .brand-content { position: relative; z-index: 1; }
-
-    .login-brand .logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .login-brand h2 {
-      font-size: 1.6rem;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-
-    .login-brand p {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      line-height: 1.7;
-      margin-bottom: 32px;
-    }
-
-    .brand-features {
-      list-style: none;
-      padding: 0;
-    }
-    .brand-features li {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-    .brand-features li .icon {
-      width: 36px; height: 36px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
-    }
-
-    /* Right panel — form */
-    .login-form-panel {
-      padding: 48px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .form-header {
-      margin-bottom: 32px;
-    }
-    .form-header h2 {
-      font-size: 1.5rem;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-    .form-header p {
-      font-size: 0.9rem;
-      color: var(--gray);
-    }
-
-    /* Tabs */
-    .auth-tabs {
-      display: flex;
-      background: var(--light);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 28px;
-    }
-    .auth-tab {
-      flex: 1;
-      padding: 12px;
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: none;
-      background: none;
-      color: var(--gray);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .auth-tab.active {
-      background: var(--white);
-      color: var(--dark);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Form panels */
-    .auth-panel { display: none; }
-    .auth-panel.active { display: block; }
-
-    .input-group {
-      margin-bottom: 20px;
-    }
-    .input-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--dark);
-      margin-bottom: 6px;
-    }
-    .input-group .input-wrapper {
-      position: relative;
-    }
-    .input-group .input-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1rem;
-      opacity: 0.5;
-    }
-    .input-group input,
-    .input-group select {
-      width: 100%;
-      padding: 14px 14px 14px 42px;
-      border: 2px solid rgba(0,0,0,0.08);
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--dark);
-      background: var(--light);
-      transition: var(--transition);
-    }
-    .input-group input:focus,
-    .input-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--white);
-      box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
-    }
-    .input-group input::placeholder {
-      color: var(--gray-light);
-    }
-
-    .input-group .toggle-password {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      opacity: 0.5;
-      transition: var(--transition);
-    }
-    .input-group .toggle-password:hover { opacity: 1; }
-
-    .form-options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-      font-size: 0.85rem;
-    }
-    .form-options label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--gray);
-      cursor: pointer;
-    }
-    .form-options label input[type="checkbox"] {
-      width: 16px; height: 16px;
-      accent-color: var(--primary);
-    }
-    .form-options a {
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .form-options a:hover { text-decoration: underline; }
-
-    .login-btn {
-      width: 100%;
-      padding: 16px;
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-      box-shadow: 0 4px 15px rgba(79,70,229,0.3);
-    }
-    .login-btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(79,70,229,0.4);
-    }
-    .login-btn:active {
-      transform: translateY(0);
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 24px 0;
-      font-size: 0.8rem;
-      color: var(--gray-light);
-    }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(0,0,0,0.08);
-    }
-
-    .social-login {
-      display: flex;
-      gap: 12px;
-    }
-    .social-btn {
-      flex: 1;
-      padding: 12px;
-      border: 2px solid rgba(0,0,0,0.08);
-      border-radius: 12px;
-      background: var(--white);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--dark);
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: inherit;
-    }
-    .social-btn:hover {
-      border-color: var(--primary);
-      background: rgba(79,70,229,0.03);
-    }
-
-    .switch-text {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.85rem;
-      color: var(--gray);
-    }
-    .switch-text a {
-      color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .switch-text a:hover { text-decoration: underline; }
-
-    .back-home {
-      position: fixed;
-      top: 24px;
-      left: 24px;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: rgba(255,255,255,0.7);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-    .back-home:hover { color: var(--white); }
-
-    .password-strength {
-      height: 4px;
-      border-radius: 4px;
-      background: rgba(0,0,0,0.06);
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .password-strength .bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 4px;
-      transition: width 0.3s ease, background 0.3s ease;
-    }
-    .strength-text {
-      font-size: 0.75rem;
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 24px;
-      right: 24px;
-      padding: 16px 24px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--white);
-      z-index: 9999;
-      transform: translateX(120%);
-      transition: transform 0.4s ease;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-    .toast.show { transform: translateX(0); }
-    .toast.success { background: var(--secondary); }
-    .toast.error { background: var(--danger); }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .login-container {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-      }
-      .login-brand { display: none; }
-      .login-form-panel { padding: 32px 24px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Welcome to VSP Store — Zerox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/zerox.css">
 </head>
-<body>
-
-  <!-- Back to Home -->
-  <a href="index.html" class="back-home">← Back to Home</a>
-
-  <!-- Toast notification -->
-  <div class="toast" id="toast"></div>
-
-  <div class="login-page">
-    <!-- Background shapes -->
-    <div class="login-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
+<body class="login-page">
+  <header class="site-header login-header">
+    <a class="wordmark" href="index.html" aria-label="Zerox home"><span class="brand-mark" aria-hidden="true">z</span>zerox<span class="wordmark-dot">.</span></a>
+    <a class="back-link" href="index.html">← Back to Zerox</a>
+  </header>
+  <main class="login-main">
+    <div class="login-aside">
+      <p class="eyebrow">WELCOME TO VSP STORE</p>
+      <h1>Your local<br><span>print store.</span></h1>
+      <p>Sign in to keep your Zerox print requests connected to you.</p>
+      <div class="aside-note"><span aria-hidden="true">✳</span> A real person follows up on every request.</div>
     </div>
-
-    <div class="login-container">
-
-      <!-- Left: Branding Panel -->
-      <div class="login-brand">
-        <div class="brand-content">
-          <div class="logo">🚀 Youth Rise</div>
-          <h2>Your journey to success starts here</h2>
-          <p>Join thousands of youth who are building skills, finding opportunities, and creating impact through Youth Rise.</p>
-          <ul class="brand-features">
-            <li>
-              <span class="icon">📚</span>
-              <span>Access 50+ free courses & certifications</span>
-            </li>
-            <li>
-              <span class="icon">🤝</span>
-              <span>Connect with 500+ industry mentors</span>
-            </li>
-            <li>
-              <span class="icon">💼</span>
-              <span>Discover internships & job opportunities</span>
-            </li>
-            <li>
-              <span class="icon">🏆</span>
-              <span>Win scholarships & seed funding</span>
-            </li>
-          </ul>
-        </div>
+    <section class="login-card" aria-labelledby="loginTitle">
+      <a class="wordmark login-card-brand" href="index.html"><span class="brand-mark" aria-hidden="true">z</span>zerox<span class="wordmark-dot">.</span></a>
+      <div id="authFormPanel">
+        <p class="eyebrow">HELLO AGAIN</p>
+        <h2 id="loginTitle">Log in to Zerox</h2>
+        <p class="login-subtitle" id="loginSubtitle">Two checks keep your account yours.</p>
+        <ol class="verification-flow" aria-label="Two-step sign-in">
+          <li class="verification-step">
+            <span class="verification-number">1</span>
+            <span class="verification-copy"><strong>Google account</strong><small>Email verified by Google</small></span>
+            <span class="verification-status">✓</span>
+          </li>
+          <li class="verification-step">
+            <span class="verification-number">2</span>
+            <span class="verification-copy"><strong>Phone number</strong><small>One-time SMS code</small></span>
+            <span class="verification-status">OTP</span>
+          </li>
+        </ol>
+        <button class="button google-login-button" id="googleLoginButton" type="button" disabled>
+          <span class="google-mark" aria-hidden="true">G</span>
+          <span>Continue with Google</span>
+          <span class="google-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="login-status" id="loginStatus" role="status" aria-live="polite">Checking Google sign-in…</p>
+        <p class="form-error hidden" id="authError" role="alert"></p>
+        <p class="security-note"><strong>Google verifies your email</strong><br>Zerox only accepts a verified Google email. Your Google password is never shared with or stored by Zerox.</p>
+        <p class="security-footnote">Continuing means a Zerox account will be created for this Google account if one doesn’t already exist.</p>
       </div>
-
-      <!-- Right: Form Panel -->
-      <div class="login-form-panel">
-        <div class="form-header">
-          <h2 id="formTitle">Welcome back</h2>
-          <p id="formSubtitle">Log in to access your dashboard and programs</p>
+      <div class="phone-auth-panel hidden" id="phoneAuthPanel">
+        <p class="eyebrow">STEP 2 OF 2 · PHONE CHECK</p>
+        <h2>Verify it’s you</h2>
+        <p class="login-subtitle" id="phoneSubtitle">We’ll send a one-time code to verify your phone.</p>
+        <div class="verified-account hidden" id="verifiedGoogleEmail">
+          <span class="verified-account-check" aria-hidden="true">✓</span>
+          <span><small>Google account verified</small><strong id="verifiedEmail"></strong></span>
         </div>
-
-        <!-- Auth Tabs -->
-        <div class="auth-tabs">
-          <button class="auth-tab active" data-panel="login" onclick="switchTab('login')">Log In</button>
-          <button class="auth-tab" data-panel="register" onclick="switchTab('register')">Sign Up</button>
+        <label class="field" id="phoneField">Phone number
+          <input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="+14155550123">
+          <small>Include your country code, e.g. +1 for the US.</small>
+        </label>
+        <p class="phone-destination hidden" id="phoneDestination"></p>
+        <button class="button button-primary login-submit" id="sendOtpButton" type="button" disabled>Send SMS code <span aria-hidden="true">→</span></button>
+        <div class="otp-entry hidden" id="otpEntry">
+          <label class="field">One-time code
+            <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Enter the code from your SMS">
+          </label>
+          <button class="button button-primary login-submit" id="verifyOtpButton" type="button">Verify code and continue <span aria-hidden="true">→</span></button>
         </div>
-
-        <!-- LOGIN FORM -->
-        <div class="auth-panel active" id="panel-login">
-          <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="input-group">
-              <label for="loginEmail">Email Address</label>
-              <div class="input-wrapper">
-                <span class="input-icon">📧</span>
-                <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="loginPassword">Password</label>
-              <div class="input-wrapper">
-                <span class="input-icon">🔒</span>
-                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required minlength="6">
-                <button type="button" class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</button>
-              </div>
-            </div>
-
-            <div class="form-options">
-              <label>
-                <input type="checkbox" name="remember"> Remember me
-              </label>
-              <a href="#" onclick="showToast('A password reset link has been sent to your email.', 'success'); return false;">Forgot Password?</a>
-            </div>
-
-            <button type="submit" class="login-btn">Log In</button>
-            <button type="button" onclick="loginDemoUser()" class="login-btn" style="margin-top: 10px; background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: #0F172A; font-weight: 700;">
-              ⚡ 1-Click Hackathon Demo (2nd Year CSE + AIML)
-            </button>
-          </form>
-
-          <div class="divider">or continue with</div>
-
-          <div class="social-login">
-            <button class="social-btn" onclick="socialLogin('Google')">🔵 Google</button>
-            <button class="social-btn" onclick="socialLogin('LinkedIn')">🔗 LinkedIn</button>
-            <button class="social-btn" onclick="socialLogin('GitHub')">⚫ GitHub</button>
-          </div>
-
-          <p class="switch-text">Don't have an account? <a onclick="switchTab('register')">Sign up for free</a></p>
-        </div>
-
-        <!-- REGISTER FORM -->
-        <div class="auth-panel" id="panel-register">
-          <form id="registerForm" onsubmit="handleRegister(event)">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div class="input-group">
-                <label for="regFirstName">First Name</label>
-                <div class="input-wrapper">
-                  <span class="input-icon">👤</span>
-                  <input type="text" id="regFirstName" name="firstName" placeholder="Arjun" required>
-                </div>
-              </div>
-              <div class="input-group">
-                <label for="regLastName">Last Name</label>
-                <div class="input-wrapper">
-                  <span class="input-icon">👤</span>
-                  <input type="text" id="regLastName" name="lastName" placeholder="Sharma" required>
-                </div>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="regEmail">Email Address</label>
-              <div class="input-wrapper">
-                <span class="input-icon">📧</span>
-                <input type="email" id="regEmail" name="email" placeholder="you@example.com" required>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="regPhone">Phone Number</label>
-              <div class="input-wrapper">
-                <span class="input-icon">📱</span>
-                <input type="tel" id="regPhone" name="phone" placeholder="+91 98765 43210" pattern="[+]?[0-9\s\-]{10,15}">
-              </div>
-            </div>
-
-            <div class="input-group">
-              <label for="regPassword">Password</label>
-              <div class="input-wrapper">
-                <span class="input-icon">🔒</span>
-                <input type="password" id="regPassword" name="password" placeholder="Min. 8 characters" required minlength="8" oninput="checkStrength(this.value)">
-                <button type="button" class="toggle-password" onclick="togglePassword('regPassword', this)">👁️</button>
-              </div>
-              <div class="password-strength"><div class="bar" id="strengthBar"></div></div>
-              <div class="strength-text" id="strengthText"></div>
-            </div>
-
-            <div class="input-group">
-              <label for="regInterest">I'm interested in</label>
-              <div class="input-wrapper">
-                <span class="input-icon">🎯</span>
-                <select id="regInterest" name="interest" required style="padding-left:42px;">
-                  <option value="" disabled selected>Select your interest</option>
-                  <option value="digital-skills">Digital Skills & Coding</option>
-                  <option value="mentorship">Mentorship</option>
-                  <option value="entrepreneurship">Entrepreneurship</option>
-                  <option value="internships">Internships & Jobs</option>
-                  <option value="community">Community Projects</option>
-                  <option value="scholarships">Scholarships</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-options" style="justify-content:flex-start;">
-              <label>
-                <input type="checkbox" name="terms" required> I agree to the <a href="#" style="color:var(--primary); font-weight:600;">Terms</a> & <a href="#" style="color:var(--primary); font-weight:600;">Privacy Policy</a>
-              </label>
-            </div>
-
-            <button type="submit" class="login-btn" style="background:var(--secondary); box-shadow:0 4px 15px rgba(16,185,129,0.3);">Create Account</button>
-          </form>
-
-          <div class="divider">or sign up with</div>
-
-          <div class="social-login">
-            <button class="social-btn" onclick="socialLogin('Google')">🔵 Google</button>
-            <button class="social-btn" onclick="socialLogin('LinkedIn')">🔗 LinkedIn</button>
-            <button class="social-btn" onclick="socialLogin('GitHub')">⚫ GitHub</button>
-          </div>
-
-          <p class="switch-text">Already have an account? <a onclick="switchTab('login')">Log in here</a></p>
-        </div>
-
+        <p class="login-status" id="phoneStatus" role="status" aria-live="polite">Checking your sign-in…</p>
+        <p class="form-error hidden" id="phoneError" role="alert"></p>
+        <p class="security-footnote">Your phone number is used only for sign-in verification.</p>
+        <p class="security-footnote"><a class="back-link" href="/login.html">Start again with Google</a></p>
       </div>
-    </div>
-  </div>
-
-  <script>
-    // ---- Tab Switching ----
-    function switchTab(tab) {
-      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
-      document.querySelector(`.auth-tab[data-panel="${tab}"]`).classList.add('active');
-      document.getElementById('panel-' + tab).classList.add('active');
-
-      const title = document.getElementById('formTitle');
-      const subtitle = document.getElementById('formSubtitle');
-      if (tab === 'login') {
-        title.textContent = 'Welcome back';
-        subtitle.textContent = 'Log in to access your dashboard and programs';
-      } else {
-        title.textContent = 'Create your account';
-        subtitle.textContent = 'Join 10,000+ youth building their future';
-      }
-    }
-
-    // ---- Toggle Password Visibility ----
-    function togglePassword(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (input.type === 'password') {
-        input.type = 'text';
-        btn.textContent = '🙈';
-      } else {
-        input.type = 'password';
-        btn.textContent = '👁️';
-      }
-    }
-
-    // ---- Password Strength Checker ----
-    function checkStrength(password) {
-      const bar = document.getElementById('strengthBar');
-      const text = document.getElementById('strengthText');
-      let score = 0;
-      if (password.length >= 8) score++;
-      if (password.length >= 12) score++;
-      if (/[A-Z]/.test(password)) score++;
-      if (/[0-9]/.test(password)) score++;
-      if (/[^A-Za-z0-9]/.test(password)) score++;
-
-      const levels = [
-        { width: '0%', color: '#EF4444', label: '' },
-        { width: '20%', color: '#EF4444', label: 'Weak' },
-        { width: '40%', color: '#F59E0B', label: 'Fair' },
-        { width: '60%', color: '#F59E0B', label: 'Good' },
-        { width: '80%', color: '#10B981', label: 'Strong' },
-        { width: '100%', color: '#10B981', label: 'Excellent' },
-      ];
-
-      const level = levels[score] || levels[0];
-      bar.style.width = level.width;
-      bar.style.background = level.color;
-      text.textContent = level.label;
-      text.style.color = level.color;
-    }
-
-    // ---- Toast Notification ----
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('toast');
-      toast.textContent = (type === 'success' ? '✅ ' : '❌ ') + message;
-      toast.className = 'toast ' + type + ' show';
-      setTimeout(() => { toast.classList.remove('show'); }, 4000);
-    }
-
-    // ---- Login Handler ----
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value;
-      const password = document.getElementById('loginPassword').value;
-
-      if (!email || !password) {
-        showToast('Please fill in all fields.', 'error');
-        return;
-      }
-
-      // Simulate login (store to localStorage)
-      const users = JSON.parse(localStorage.getItem('youthrise_users') || '[]');
-      const user = users.find(u => u.email === email);
-
-      if (user && user.password === password) {
-        localStorage.setItem('youthrise_loggedin', JSON.stringify(user));
-        showToast('Login successful! Redirecting...', 'success');
-        setTimeout(() => { window.location.href = 'index.html'; }, 1500);
-      } else if (user) {
-        showToast('Incorrect password. Please try again.', 'error');
-      } else {
-        showToast('No account found. Please sign up first.', 'error');
-      }
-    }
-
-    // ---- Register Handler ----
-    function handleRegister(e) {
-      e.preventDefault();
-      const firstName = document.getElementById('regFirstName').value.trim();
-      const lastName = document.getElementById('regLastName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const password = document.getElementById('regPassword').value;
-      const interest = document.getElementById('regInterest').value;
-
-      if (!firstName || !lastName || !email || !password || !interest) {
-        showToast('Please fill in all required fields.', 'error');
-        return;
-      }
-
-      if (password.length < 8) {
-        showToast('Password must be at least 8 characters.', 'error');
-        return;
-      }
-
-      // Check if user already exists
-      const users = JSON.parse(localStorage.getItem('youthrise_users') || '[]');
-      if (users.find(u => u.email === email)) {
-        showToast('An account with this email already exists.', 'error');
-        return;
-      }
-
-      // Save user
-      const newUser = { firstName, lastName, email, phone, password, interest, createdAt: new Date().toISOString() };
-      users.push(newUser);
-      localStorage.setItem('youthrise_users', JSON.stringify(users));
-      localStorage.setItem('youthrise_loggedin', JSON.stringify(newUser));
-
-      showToast('Account created successfully! Redirecting...', 'success');
-      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
-    }
-
-    // ---- 1-Click Demo Login ----
-    function loginDemoUser() {
-      const demoProfile = {
-        name: "Aarav Sharma",
-        age: 20,
-        educationLevel: "Undergraduate (B.Tech)",
-        degreeBranch: "Computer Science & Engineering (AIML)",
-        yearSemester: "2nd Year / 4th Semester",
-        location: "Pune, Maharashtra, India",
-        interests: ["Artificial Intelligence", "Machine Learning", "Web Development", "Hackathons", "Open Source"],
-        technicalSkills: [
-          { name: "Python", level: "Intermediate" },
-          { name: "Machine Learning", level: "Basic" },
-          { name: "Web Development", level: "Basic" },
-          { name: "Git", level: "Basic" },
-          { name: "SQL", level: "Basic" },
-          { name: "Statistics", level: "Basic" }
-        ],
-        softSkills: ["Problem Solving", "Analytical Thinking", "Team Collaboration"],
-        careerGoal: "Machine Learning Engineer",
-        preferredTypes: ["Internships", "Hackathons", "Projects", "Scholarships", "Courses"],
-        availableTime: "15 hours/week",
-        workMode: "Remote / Hybrid",
-        expectedStipend: "₹15,000 - ₹25,000/month",
-        github: "https://github.com/aarav-cse-ml",
-        linkedin: "https://linkedin.com/in/aarav-sharma-aiml",
-        portfolio: "https://aarav-sharma.dev",
-        resumeScore: 74,
-        opportunityReadinessScore: 72,
-        xp: 340,
-        level: 3,
-        levelName: "Builder"
-      };
-      localStorage.setItem('youthrise_profile', JSON.stringify(demoProfile));
-      showToast('Demo profile activated! Redirecting to Opportunity Hub...', 'success');
-      setTimeout(() => { window.location.href = 'index.html'; }, 800);
-    }
-
-    // Auto-select tab if #register or ?tab=register in URL
-    if (window.location.hash === '#register' || new URLSearchParams(window.location.search).get('tab') === 'register') {
-      switchTab('register');
-    }
-  </script>
-
+    </section>
+  </main>
+  <script src="js/zerox.js"></script>
 </body>
 </html>
