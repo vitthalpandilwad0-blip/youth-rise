@@ -20,7 +20,7 @@ Zerox is a frontend served by a small Node.js server. Sign-in requires both a Go
    npm start
    ```
 
-5. Open `http://localhost:3000`.
+5. Open `http://localhost:3000`. Visitors who are not signed in are sent to the login page; after Google and SMS verification, they continue to the document upload and print-request interface.
 
 Google sign-in is followed by SMS verification at every login. The first successful OTP enrolls the phone number; later logins send the OTP to that saved number. Twilio enforces its own code expiry and delivery protections; Zerox also limits sends and locks repeated failed checks. Phone numbers are stored after successful verification, and OTPs are never stored. The server stores account identifiers and hashed session tokens in `data/zerox.sqlite`. It does not store Google passwords or OAuth access tokens. The browser receives a random, HttpOnly session cookie; the database stores only its SHA-256 hash. Sign-in uses state, nonce, and PKCE, validates the Google token signature and audience, and rejects accounts without a verified email.
 

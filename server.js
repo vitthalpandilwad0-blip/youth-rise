@@ -336,6 +336,17 @@ function createServer(options = {}) {
     lastCleanup = now;
   };
 
+  const getSession = (request) => {
+    const token = parseCookies(request.headers.cookie).get(sessionCookieName(secure));
+    return token
+      ? database.prepare(`
+        SELECT users.email, users.name, users.phone_number
+        FROM sessions JOIN users ON users.id = sessions.user_id
+        WHERE sessions.token_hash = ? AND sessions.expires_at > ?
+      `).get(digest(token), Date.now())
+      : null;
+  };
+
   const issueSession = (userId) => {
     const token = randomBytes(32).toString("base64url");
     const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
@@ -631,14 +642,7 @@ function createServer(options = {}) {
     }
     if (method === "GET" && requestUrl.pathname === "/api/session") {
       expireSessions();
-      const token = parseCookies(request.headers.cookie).get(sessionCookieName(secure));
-      const session = token
-        ? database.prepare(`
-          SELECT users.email, users.name, users.phone_number
-          FROM sessions JOIN users ON users.id = sessions.user_id
-          WHERE sessions.token_hash = ? AND sessions.expires_at > ?
-        `).get(digest(token), Date.now())
-        : null;
+      const session = getSession(request);
       sendJson(response, 200, {
         user: session ? {
           email: session.email,
@@ -805,6 +809,14 @@ function createServer(options = {}) {
       response.writeHead(404, { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" });
       response.end("Not found");
       return;
+    }
+    if (requestUrl.pathname === "/" || requestUrl.pathname === "/index.html") {
+      expireSessions();
+      if (!getSession(request)) {
+        response.writeHead(302, { "Cache-Control": "no-store", Location: "/login.html" });
+        response.end();
+        return;
+      }
     }
     const filePath = path.join(ROOT, relativePath);
     try {

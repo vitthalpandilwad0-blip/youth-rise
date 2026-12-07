@@ -168,6 +168,11 @@ test("Google sign-in verifies a Google email and issues a secure server-side ses
       phoneVerified: true
     }
   });
+  const printInterface = await fetch(`${origin}/`, {
+    headers: { Cookie: sessionCookie.split(";")[0] }
+  });
+  assert.equal(printInterface.status, 200);
+  assert.match(await printInterface.text(), /id="printOrderForm"/);
 
   const logout = await fetch(`${origin}/api/logout`, {
     method: "POST",
@@ -179,6 +184,16 @@ test("Google sign-in verifies a Google email and issues a secure server-side ses
   assert.equal(logout.status, 204);
   const loggedOut = await fetch(`${origin}/api/session`, { headers: { Cookie: sessionCookie.split(";")[0] } });
   assert.deepEqual(await loggedOut.json(), { user: null });
+});
+
+test("print request interface redirects unauthenticated visitors to login", async () => {
+  for (const pathname of ["/", "/index.html"]) {
+    const response = await fetch(`${origin}${pathname}`, { redirect: "manual" });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get("location"), "/login.html");
+  }
+  const loginPage = await fetch(`${origin}/login.html`);
+  assert.equal(loginPage.status, 200);
 });
 
 test("static server does not expose backend files and rejects cross-origin logout", async () => {
