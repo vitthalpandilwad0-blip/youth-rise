@@ -149,6 +149,29 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .site-footer .wordmark { color: var(--ink); font-size: 19px; }
 .site-footer .brand-mark { width: 25px; height: 25px; font-size: 17px; border-radius: 7px 7px 7px 2px; }
 
+.store-page {
+  --paper: #fff3f7;
+  --line: #f0dce4;
+  --green: #a52e5d;
+  --green-dark: #812249;
+  --pale-green: #f8e3eb;
+  --orange: #dc6d91;
+  --shadow: 0 20px 60px rgba(135, 44, 80, .11);
+  background: var(--paper);
+}
+.store-page .art-sun, .store-page .step-icon, .store-page .form-step,
+.store-page .upload-icon, .store-page .file-type, .store-page .request-doc,
+.store-page .verified-badge span { background: var(--pale-green); }
+.store-page .paper-back { background: #efc5d5; }
+.store-page .paper-title { color: var(--green); }
+.store-page .art-sticker { background: #f6c1d4; color: #6b3349; }
+.store-page .steps-section, .store-page .requests-section { background: #f9e7ee; }
+.store-page .demo-notice { border-left-color: var(--green); background: rgba(248, 227, 235, .65); }
+.store-page .order-form { border-color: var(--line); }
+.store-page .upload-zone:hover, .store-page .upload-zone.is-dragging { background: #fff5f8; }
+.store-page .file-card { border-color: var(--line); background: #fff7f9; }
+.store-page .success-panel { border-color: var(--line); background: var(--pale-green); }
+
 .login-page {
   min-height: 100vh;
   --paper: #fff3f7;
